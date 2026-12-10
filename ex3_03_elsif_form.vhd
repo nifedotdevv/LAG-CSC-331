@@ -1,22 +1,16 @@
 -- Example 3.3: the elsif form of the if statement
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity elsif_demo is
-  port (
-    cond_a : in  std_logic;
-    cond_b : in  std_logic;
-    in_x   : in  std_logic;
-    in_y   : in  std_logic;
-    in_z   : in  std_logic;
-    result : out std_logic
-  );
-end entity elsif_demo;
+  port (cond_a, cond_b : in std_logic;
+        in_x, in_y, in_z : in std_logic;
+        result : out std_logic);
+end elsif_demo;
 
-architecture behav of elsif_demo is
+architecture demo_beh of elsif_demo is
 begin
-  decide : process (cond_a, cond_b, in_x, in_y, in_z)
+  process (cond_a, cond_b, in_x, in_y, in_z)
   begin
     if cond_a = '1' then
       result <= in_x;
@@ -26,8 +20,8 @@ begin
     else
       result <= in_z;
     end if;
-  end process decide;
-end architecture behav;
+  end process;
+end demo_beh;
 
 -- What it does: shows the general shape if / elsif / else with two
 -- conditions and three possible outcomes.

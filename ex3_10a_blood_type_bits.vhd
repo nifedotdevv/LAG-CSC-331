@@ -1,19 +1,17 @@
 -- Example 3.10A: human blood type using bit vectors
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity blood_bits is
-  port (
-    allele_f : in  std_logic_vector(1 downto 0);  -- from father: A="00", B="01", O="10"
-    allele_m : in  std_logic_vector(1 downto 0);  -- from mother, same coding
-    pheno    : out std_logic_vector(2 downto 0)   -- A="000", B="001", AB="010", O="011", bad="111"
-  );
-end entity blood_bits;
+  -- allele codes: A = "00", B = "01", O = "10"
+  -- phenotype codes: A = "000", B = "001", AB = "010", O = "011", bad = "111"
+  port (allele_f, allele_m : in std_logic_vector(1 downto 0);
+        pheno : out std_logic_vector(2 downto 0));
+end blood_bits;
 
-architecture behav of blood_bits is
+architecture blood_beh of blood_bits is
 begin
-  find_type : process (allele_f, allele_m)
+  process (allele_f, allele_m)
     variable geno : std_logic_vector(3 downto 0);
   begin
     -- father's 2 bits on the left, mother's 2 bits on the right
@@ -40,8 +38,8 @@ begin
         pheno <= "111";
         report "illegal genotype";
     end case;
-  end process find_type;
-end architecture behav;
+  end process;
+end blood_beh;
 
 -- What it does: works out a person's blood type (phenotype) from the two
 -- alleles they got from their parents.

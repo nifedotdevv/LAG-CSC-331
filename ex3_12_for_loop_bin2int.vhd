@@ -1,29 +1,26 @@
 -- Example 3.12: for loop (binary to integer)
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity bin3_to_int is
-  port (
-    bin_in  : in  std_logic_vector(2 downto 0);
-    int_out : out natural range 0 to 7
-  );
-end entity bin3_to_int;
+  port (bin_in : in std_logic_vector(2 downto 0);
+        int_out : out integer);
+end bin3_to_int;
 
-architecture behav of bin3_to_int is
+architecture conv_beh of bin3_to_int is
 begin
-  convert : process (bin_in)
-    variable total : natural range 0 to 7;
+  process (bin_in)
+    variable total : integer;
   begin
     total := 0;  -- has to be reset every time the process runs
-    for idx in 0 to 2 loop
-      if bin_in(idx) = '1' then
-        total := total + 2**idx;
+    for i in 0 to 2 loop
+      if bin_in(i) = '1' then
+        total := total + 2**i;
       end if;
     end loop;
     int_out <= total;
-  end process convert;
-end architecture behav;
+  end process;
+end conv_beh;
 
 -- What it does: turns a 3-bit binary number into an integer from 0 to 7.
 -- The loop visits bit 0, 1 and 2. Every bit that is '1' adds its weight

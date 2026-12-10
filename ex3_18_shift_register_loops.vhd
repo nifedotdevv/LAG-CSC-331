@@ -1,46 +1,45 @@
 -- Example 3.18: 8-bit logical shift register using loops
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity shifter8_loops is
-  port (
-    start : in  std_logic;             -- shifting happens on its rising edge
-    dir   : in  std_logic;             -- '0' = shift right, '1' = shift left
-    n     : in  natural range 0 to 8;  -- how many single-place shifts to do
-    q     : out std_logic_vector(7 downto 0)
-  );
-end entity shifter8_loops;
+  port (start : in std_logic;  -- shifting happens when start goes to '1'
+        dir : in std_logic;    -- '0' = shift right, '1' = shift left
+        n : in natural;        -- how many single-place shifts to do
+        q : out std_logic_vector(7 downto 0));
+end shifter8_loops;
 
-architecture behav of shifter8_loops is
+architecture shift_beh of shifter8_loops is
 begin
-  shift_proc : process (start)
+  process (start)
     -- starting value of the register (my own choice)
     variable reg : std_logic_vector(7 downto 0) := "11010110";
   begin
-    if rising_edge(start) then
+    if start = '1' then
       -- outer loop: do the one-place shift n times
-      for times in 1 to n loop
+      outer : for times in 1 to n loop
+        inner : for i in 0 to 6 loop
+          if dir = '0' then
+            -- shift right: each bit takes the value of the bit to its left
+            reg(i) := reg(i + 1);
+          else
+            -- shift left: go from the top down so a bit is not overwritten
+            -- before it has been copied
+            reg(7 - i) := reg(6 - i);
+          end if;
+        end loop inner;
+        -- fill the empty end with '0' only after all bits have moved,
+        -- otherwise a bit would be wiped before it gets copied
         if dir = '0' then
-          -- shift right: each bit takes the value of the bit to its left,
-          -- and the top bit is filled with '0'
-          for pos in 0 to 6 loop
-            reg(pos) := reg(pos + 1);
-          end loop;
           reg(7) := '0';
         else
-          -- shift left: go from the top down so we don't overwrite a bit
-          -- before it has been copied
-          for pos in 7 downto 1 loop
-            reg(pos) := reg(pos - 1);
-          end loop;
           reg(0) := '0';
         end if;
-      end loop;
+      end loop outer;
     end if;
     q <= reg;
-  end process shift_proc;
-end architecture behav;
+  end process;
+end shift_beh;
 
 -- What it does: holds an 8-bit value (starting at "11010110") and shifts it
 -- n places when start goes from '0' to '1'.

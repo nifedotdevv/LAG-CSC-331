@@ -1,32 +1,28 @@
 -- Example 3.4: implementing the elsif form
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity elsif_select is
-  port (
-    sig1 : in  std_logic;
-    sig2 : in  std_logic;
-    s1   : in  std_logic;
-    s2   : in  std_logic;
-    s3   : in  std_logic;
-    pout : out std_logic
-  );
-end entity elsif_select;
+  port (sig1, sig2 : in std_logic;
+        s1, s2, s3 : in std_logic;
+        pout : out std_logic);
+end elsif_select;
 
-architecture behav of elsif_select is
+architecture sel_beh of elsif_select is
 begin
-  prio : process (sig1, sig2, s1, s2, s3)
+  process (sig1, sig2, s1, s2, s3)
+    variable temp : std_logic;
   begin
     if sig1 = '1' then
-      pout <= s1;
+      temp := s1;
     elsif sig2 = '1' then
-      pout <= s2;
+      temp := s2;
     else
-      pout <= s3;
+      temp := s3;
     end if;
-  end process prio;
-end architecture behav;
+    pout <= temp;
+  end process;
+end sel_beh;
 
 -- What it does: a small priority selector.
 -- If sig1 = '1' the output is s1, no matter what sig2 is. Only when sig1

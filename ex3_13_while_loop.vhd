@@ -1,30 +1,26 @@
 -- Example 3.13: while loop
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity while_mult is
-  port (
-    x : in  natural range 0 to 10;  -- kept small so the result fits
-    z : out natural
-  );
-end entity while_mult;
+  port (x : in natural;  -- keep x small (about 10 or less) so z fits
+        z : out natural);
+end while_mult;
 
-architecture behav of while_mult is
+architecture mult_beh of while_mult is
 begin
-  calc : process (x)
-    variable cnt  : natural range 0 to 10;
-    variable prod : natural;
+  process (x)
+    variable i, prod : natural;
   begin
-    cnt  := 0;
+    i := 0;
     prod := 1;
-    while cnt < x loop
-      cnt  := cnt + 1;
-      prod := prod * cnt;
+    while i < x loop
+      i := i + 1;
+      prod := prod * i;
     end loop;
     z <= prod;
-  end process calc;
-end architecture behav;
+  end process;
+end mult_beh;
 
 -- What it does: keeps a counter and a product. While the counter is below
 -- x it adds 1 to the counter and multiplies the product by it.

@@ -1,20 +1,17 @@
 -- Example 3.15: next and exit in a loop
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity next_exit_demo is
-  port (
-    skip_bits : in  std_logic_vector(2 downto 0);  -- '1' = skip this pass
-    stop_bits : in  std_logic_vector(2 downto 0);  -- '1' = leave the loop here
-    done_cnt  : out natural range 0 to 3           -- passes that ran to the end
-  );
-end entity next_exit_demo;
+  port (skip_bits : in std_logic_vector(2 downto 0);  -- '1' = skip this pass
+        stop_bits : in std_logic_vector(2 downto 0);  -- '1' = leave the loop here
+        done_cnt : out integer);                      -- passes that ran to the end
+end next_exit_demo;
 
-architecture behav of next_exit_demo is
+architecture loop_beh of next_exit_demo is
 begin
-  walk : process (skip_bits, stop_bits)
-    variable ran : natural range 0 to 3;
+  process (skip_bits, stop_bits)
+    variable ran : integer;
   begin
     ran := 0;
     for i in 0 to 2 loop
@@ -23,8 +20,8 @@ begin
       ran := ran + 1;                -- only reached if neither fired
     end loop;
     done_cnt <= ran;
-  end process walk;
-end architecture behav;
+  end process;
+end loop_beh;
 
 -- What it does: loops i = 0, 1, 2 and counts how many passes reach the
 -- last line of the loop body.
